@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { SECTION_IDS,ROUTE_IDS,LOCALES,CONTENT_SETS,THEMES } from '../src/config/app.js';
+import { SECTION_IDS,ROUTE_IDS,LOCALES,CONTENT_SETS,THEMES,CACHE_NAME } from '../src/config/app.js';
 import { splitText,containsSearch } from '../src/utils/text.js';
 import { makeDocx } from '../src/services/export/docx.js';
 import { makePptx } from '../src/services/export/pptx.js';
@@ -41,12 +41,13 @@ test('presentations contain 20 synchronized slides',async()=>{
   assert.equal(slides.length,20);assert.ok(slides.every(s=>s.title&&s.script&&Array.isArray(s.points)));
 });
 test('precache files exist and version is synchronized',async()=>{
-  const sw=await readFile('sw.js','utf8'),config=await readFile('src/config/app.js','utf8');
+  const sw=await readFile('sw.js','utf8');
   const list=await readFile('src/config/precache.js','utf8');
-  const assets=JSON.parse(list.slice(list.indexOf('['),list.lastIndexOf(']')+1));
+  const release=JSON.parse(list.slice(list.indexOf('{'),list.lastIndexOf('}')+1));
+  const assets=release.files;
   await Promise.all(assets.filter(p=>p!=='./').map(p=>readFile(p)));
   assert.equal(new Set(assets).size,assets.length);
-  const version=config.match(/VERSION = '([^']+)'/)[1];assert.ok(sw.includes('thesis-defense-v'+version));
+  assert.equal(release.cacheName,CACHE_NAME);assert.ok(sw.includes('self.TD_RELEASE.cacheName'));
 });
 test('Office exports have valid ZIP signatures and CRC',async()=>{
   assert.equal(crc32(new TextEncoder().encode('123456789')),0xcbf43926);

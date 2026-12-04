@@ -1,4 +1,4 @@
-import { CACHE_PREFIX,VERSION } from '../config/app.js';
+import { CACHE_NAME } from '../config/app.js';
 import { eraseLocalData } from '../core/storage.js';
 import { el,action } from '../core/dom.js';
 import { t } from '../core/i18n.js';
@@ -10,7 +10,7 @@ export function createOfflineManager(onErase){
   const dialog=el('dialog',{className:'app-dialog'},[el('h2',{text:t('offline.title')}),status,install,el('p',{className:'notice',text:t('offline.uninstall')}),erase,action(t('common.close'),()=>dialog.close())]);
   document.body.append(dialog);
   window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;});
-  async function checkReady(){if(erased||!('caches'in globalThis))return;const key=new URL('__offline_ready__',root).href;if(await caches.has(CACHE_PREFIX+VERSION)){const c=await caches.open(CACHE_PREFIX+VERSION);if(await c.match(key))status.textContent=t('offline.ready');}}
+  async function checkReady(){if(erased||!('caches'in globalThis))return;const key=new URL('__offline_ready__',root).href;if(await caches.has(CACHE_NAME)){const c=await caches.open(CACHE_NAME);if(await c.match(key))status.textContent=t('offline.ready');}}
   if('serviceWorker'in navigator){
     navigator.serviceWorker.addEventListener('message',e=>{if(e.data?.type==='offline-ready')checkReady().catch(()=>{});});
     navigator.serviceWorker.register(new URL('sw.js',root)).then(async r=>{await checkReady();r.addEventListener('updatefound',()=>{const w=r.installing;w?.addEventListener('statechange',()=>{if(w.state==='activated')checkReady().catch(()=>{});});});await navigator.serviceWorker.ready;await checkReady();r.update().catch(()=>{});}).catch(()=>{status.textContent=t('offline.failed');});

@@ -1,4 +1,4 @@
-export const VERSION = '7';
+export const VERSION = '8';
 export const DEFAULT_LOCALE = 'ar';
 export const DEFAULT_THEME = 'system';
 export const LOCALES = {
@@ -32,3 +32,5 @@ export const STORAGE = {locale:'td.locale',theme:'td.theme',progress:'td.progres
 export const CHUNK_LIMIT = 440;
 export const APP_ICON = 'assets/icons/app.svg';
 export const CACHE_PREFIX = 'thesis-defense-';
+
+export const CACHE_NAME = CACHE_PREFIX + 'v' + VERSION;

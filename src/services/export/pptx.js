@@ -29,7 +29,7 @@ function slideXml(slide,index,mode,labels,rtl){
     points.forEach((point,i)=>add('Point '+(i+1),(i+1)+'. '+point,[pad,2360000+i*(row+gap),contentW,row],points.length>4?22:24,t.ink,false,t.card));
     if(slide.source)add('Source',labels.source+': '+slide.source,[pad,H-540000,contentW-900000,350000],13,t.muted);
   }
-  add('Page',String(index+1),[pad,H-480000,800000,320000],12,t.muted);
+  add('Page',String(index+1),[W-pad-800000,H-480000,800000,320000],12,t.muted);
   return DECLARATION+'<p:sld'+pns+'><p:cSld><p:bg><p:bgPr>'+solid(t.background)+'<a:effectLst/></p:bgPr></p:bg><p:spTree>'+group+shapes.join('')+'</p:spTree></p:cSld>'+masterMap+'</p:sld>';
 }
 function themeXml(t){

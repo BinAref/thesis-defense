@@ -1,5 +1,5 @@
 import { readdir,writeFile } from 'node:fs/promises';
-import { LOCALES,CONTENT_SETS } from '../src/config/app.js';
+import { CONTENT_SETS,CACHE_NAME,CACHE_PREFIX } from '../src/config/app.js';
 const walk=async dir=>{
   const entries=await readdir(dir,{withFileTypes:true});
   const result=await Promise.all(entries.map(entry=>entry.isDirectory()?walk(dir+'/'+entry.name):[dir+'/'+entry.name]));
@@ -12,4 +12,4 @@ const content=Object.keys(CONTENT_SETS).flatMap(id=>{
   return [...set.sections.map(section=>base+section+'.json'),...Array.from({length:set.questionFiles},(_,i)=>base+'questions-'+(i+1)+'.json'),base+'highlights.json',base+'presentations.json'];
 });
 const paths=[...new Set(['./','index.html','manifest.webmanifest',...source,...assets,...content])].sort();
-await writeFile('src/config/precache.js','self.TD_PRECACHE = '+JSON.stringify(paths,null,2)+';\n');
+await writeFile('src/config/precache.js','self.TD_RELEASE = '+JSON.stringify({cacheName:CACHE_NAME,prefix:CACHE_PREFIX,files:paths},null,2)+';\n');

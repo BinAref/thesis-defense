@@ -1,4 +1,4 @@
-# Thesis Defense — architecture v7
+# Thesis Defense — architecture v8
 
 A dependency-free, mobile-first static PWA. No build step or backend is required for GitHub Pages.
 
@@ -34,6 +34,6 @@ Create a CSS file following `light.css`, defining the semantic variables for `:r
 
 ## Release
 
-Run `npm test`, then `npm run precache`. Increment VERSION in `src/config/app.js` and the matching cache identifier in `sw.js` for every deployed release. The service worker preloads the complete static app, both interface catalogs, all study data, and the export code. The generated DOCX and PPTX do not depend on a remote library. PDF is saved using the browser's print dialog. Browser-downloaded copies outside the site's storage are not removed by clearing site data.
+Run `npm test`, then `npm run precache`. Increment VERSION in `src/config/app.js` and regenerate precache. The worker reads its cache name from the generated release manifest. The service worker preloads the complete static app, both interface catalogs, all study data, and the export code. The generated DOCX and PPTX do not depend on a remote library. PDF is saved using the browser's print dialog. Browser-downloaded copies outside the site's storage are not removed by clearing site data.
 
 The original pre-refactor code is available in Git history. The active project uses stable route IDs rather than translated labels.
