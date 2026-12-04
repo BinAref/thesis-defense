@@ -36,7 +36,7 @@ test('pagination and search preserve words',()=>{
   assert.equal(splitText(text,20).join(' '),text);
   assert.ok(containsSearch('الأمْن السيبراني','الأمن'));
 });
-test('presentations contain 41 synchronized slides',async()=>{
+test('previous study presentation contains 41 slides',async()=>{
   const slides=await json('content/ar/presentations.json');
   assert.equal(slides.length,41);assert.ok(slides.every(s=>s.title&&s.script&&Array.isArray(s.points)));
 });
@@ -95,4 +95,9 @@ test('mock examiner uses unique questions and prioritizes unmastered',async()=>{
   const selected=choosePractice(qs,{categories:['fiqh']},{'0':true,'1':true,'2':true},12,()=>0.5);
   assert.equal(selected.length,12);assert.equal(new Set(selected).size,12);
   assert.ok(selected.every(id=>Number(id)>=3&&Number(id)<15));
+});
+
+test('official committee deck has independent 34-slide catalog and versioned binaries',async()=>{
+  const c=await json('content/ar/committee-presentations.json');assert.equal(c.length,34);assert.equal(new Set(c.map(x=>x.id)).size,34);assert.ok(c.every(x=>x.title&&x.script&&Array.isArray(x.points)));
+  const {STATIC_PRESENTATIONS,COMPONENT_LIBRARY,COMMITTEE_PREVIEW}=await import('../src/config/export.js');const ppt=await readFile(STATIC_PRESENTATIONS.committee.pptx);const pdf=await readFile(STATIC_PRESENTATIONS.committee.pdf);assert.equal(ppt.subarray(0,2).toString(),'PK');assert.equal(pdf.subarray(0,5).toString(),'%PDF-');assert.equal((await readFile(COMPONENT_LIBRARY)).subarray(0,2).toString(),'PK');assert.equal((await readFile(COMMITTEE_PREVIEW.path)).subarray(0,2).toString('hex'),'ffd8');
 });
