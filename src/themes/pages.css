@@ -60,3 +60,15 @@
   .home-hero progress { margin-block: var(--space-1); }
   .start-button { min-height: var(--touch-compact); }
 }
+
+.home-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--space-2); flex:none; }
+.home-actions .button { font-size:var(--text-sm); padding-inline:var(--space-1); }
+.home-counts { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--space-1); margin-block-start:var(--space-2); }
+.home-counts span { display:flex; align-items:baseline; justify-content:center; gap:var(--space-1); }
+.home-counts strong { font-size:var(--text-md); color:var(--on-hero); font-variant-numeric:tabular-nums; }
+.practice-option { display:flex; align-items:center; gap:var(--space-2); min-height:var(--touch); padding:var(--space-3); border:var(--border-width) solid var(--border); border-inline-start:var(--accent-width) solid var(--tone,var(--primary)); border-radius:var(--radius-lg); background:var(--surface-card); color:var(--text); text-align:start; }
+.practice-option>.icon { color:var(--tone,var(--primary)); }
+.practice-option>div { flex:1; min-width:0; display:grid; gap:var(--space-1); }
+.practice-option small,.practice-count { font-size:var(--text-xs); color:var(--text-muted); }
+.practice-count { white-space:nowrap; font-weight:700; }
+@media(max-height:520px) and (orientation:landscape) { .home-counts { display:none; } }

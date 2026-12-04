@@ -88,3 +88,11 @@ test('direct PDF uses 20 page objects and exact cross-reference offsets',async()
   const offsets=text.slice(xref).split('\n').slice(3,65);
   offsets.forEach((line,i)=>{const pos=Number(line.slice(0,10));assert.equal(text.slice(pos,pos+String(i+1).length+6),String(i+1)+' 0 obj');});
 });
+
+test('mock examiner uses unique questions and prioritizes unmastered',async()=>{
+  const {choosePractice}=await import('../src/pages/practice.js');
+  const qs=Array.from({length:20},(_,i)=>({id:String(i),category:i<15?'fiqh':'technology'}));
+  const selected=choosePractice(qs,{categories:['fiqh']},{'0':true,'1':true,'2':true},12,()=>0.5);
+  assert.equal(selected.length,12);assert.equal(new Set(selected).size,12);
+  assert.ok(selected.every(id=>Number(id)>=3&&Number(id)<15));
+});

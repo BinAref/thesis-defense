@@ -1,4 +1,4 @@
-// Release v12 — refresh imported cache manifest immediately.
+// Release v13 — refresh imported cache manifest immediately.
 importScripts('src/config/precache.js');
 const CACHE=self.TD_RELEASE.cacheName;
 const ROOT=new URL('./',self.location.href);

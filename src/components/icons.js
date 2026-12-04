@@ -1,5 +1,6 @@
 import { el } from '../core/dom.js';
 const paths={
+  refresh:'<path d="M20 7v5h-5M4 17v-5h5M20 12a8 8 0 0 0-14-5M4 12a8 8 0 0 0 14 5"/>',
   shield:'<path d="M12 2 21 6v6c0 5-5 8-9 10-4-2-9-5-9-10V6z"/><path d="m8 12 3 3 5-6"/>',
   wallet:'<rect x="3" y="5" width="18" height="15" rx="3"/><path d="M3 8V5l14-3v3M21 10h-6v5h6M17 12.5h.1"/>',
   alert:'<path d="M12 3 22 21H2zM12 9v5M12 17h.1"/>',

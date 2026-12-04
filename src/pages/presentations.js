@@ -20,6 +20,7 @@ function downloadActions(data,route,status){
 export function presentationMenu(ctx){
   return el('section',{className:'directory-view'},[
     el('h2',{className:'directory-title',text:t('route.presentation')}),
+    el('p',{className:'notice',text:t('presentation.structure',{main:ctx.data.presentations.filter(x=>x.part==='main').length,appendix:ctx.data.presentations.filter(x=>x.part==='appendix').length})}),
     ...['committee','rehearsal'].map(route=>{
       const status=el('p',{className:'notice',attrs:{role:'status'}});
       return el('article',{className:'deck-option',attrs:{'data-tone':route==='committee'?'concept':'rule'}},[
@@ -49,7 +50,7 @@ export function presentationPage(ctx,route){
   return pager({title:t('route.'+route),items,index,onBack:()=>ctx.navigate('presentation'),body,
     controls:[
       ...(personal?[{key:'reading',symbol:'book',label:t(reading?'presentation.slideView':'presentation.reading'),build:()=>action(t(reading?'presentation.slideView':'presentation.reading'),()=>{ctx.state.presentationReading=!reading;ctx.render();})}]:[]),
-      {key:'appendix',symbol:'list',label:t('presentation.appendix'),build:()=>action(t(slide.part==='appendix'?'presentation.main':'presentation.appendix'),()=>{ctx.setPosition(route,slide.part==='appendix'?0:items.findIndex(x=>x.part==='appendix'));ctx.render();})},
+      {key:'appendix',symbol:'list',label:t('presentation.appendix'),build:()=>action(t(slide.part==='appendix'?'presentation.main':'presentation.appendix'),()=>{const target=slide.part==='appendix'?0:items.findIndex(x=>x.part==='appendix');if(target>=0){ctx.setPosition(route,target);ctx.render();}})},
       {key:'download',symbol:'download',label:t('presentation.download'),build:()=>el('div',{className:'deck-download-panel'},[downloadActions(data,route,status),status])},
       {key:'fullscreen',symbol:'fullscreen',label:t('common.fullscreen'),build:()=>action(t('common.fullscreen'),()=>{const target=document.getElementById('content');if(document.fullscreenElement)document.exitFullscreen?.();else target.requestFullscreen?.().catch(()=>{});})}
     ],

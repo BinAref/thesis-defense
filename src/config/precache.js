@@ -1,5 +1,5 @@
 self.TD_RELEASE = {
-  "cacheName": "thesis-defense-v12",
+  "cacheName": "thesis-defense-v13",
   "prefix": "thesis-defense-",
   "files": [
     "./",
@@ -89,6 +89,7 @@ self.TD_RELEASE = {
     "src/services/export/slide-assets.js",
     "content/ar/questions-9.json",
     "content/ar/questions-10.json",
-    "content/ar/questions-11.json"
+    "content/ar/questions-11.json",
+    "src/pages/practice.js"
   ]
 };
