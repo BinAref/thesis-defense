@@ -1,37 +1,48 @@
-import { t } from '../core/i18n.js';
+import { t,contentTranslate } from '../core/i18n.js';
 import { el,action } from '../core/dom.js';
 import { icon } from '../components/icons.js';
 import { pager } from '../components/pager.js';
-import { highlight } from '../utils/highlight.js';
 import { clampIndex } from '../utils/text.js';
+import { slideModel } from '../services/export/slide-layout.js';
+import { renderSlideCanvas } from '../services/export/slide-canvas.js';
+import { downloadPresentation,downloadPresentationPdf } from '../services/export/download.js';
 
+function translator(data){return (key,values)=>contentTranslate(data.locale,key,values);}
+function downloadActions(data,route,status){
+  const translate=translator(data);
+  function run(fn){return ()=>{status.textContent=t('files.generating');setTimeout(()=>{try{fn(data,route,translate);status.textContent='';}catch(error){console.error(error);status.textContent=t('files.failed');}},30);};}
+  return el('div',{className:'deck-downloads'},[
+    action(t('presentation.pptx'),run(downloadPresentation),{className:'button primary'}),
+    action(t('presentation.pdf'),run(downloadPresentationPdf))
+  ]);
+}
 export function presentationMenu(ctx){
   return el('section',{className:'directory-view'},[
     el('h2',{className:'directory-title',text:t('route.presentation')}),
-    ...['committee','rehearsal'].map(route=>el('button',{className:'presentation-option',attrs:{type:'button','data-tone':route==='committee'?'concept':'rule'},on:{click:()=>ctx.navigate(route)}},[
-      icon('presentation'),el('div',{},[el('strong',{text:t('route.'+route)}),el('p',{text:t('presentation.'+route+'Desc')})])
-    ]))
+    ...['committee','rehearsal'].map(route=>{
+      const status=el('p',{className:'notice',attrs:{role:'status'}});
+      return el('article',{className:'deck-option',attrs:{'data-tone':route==='committee'?'concept':'rule'}},[
+        el('button',{className:'presentation-option',attrs:{type:'button'},on:{click:()=>ctx.navigate(route)}},[
+          icon('presentation'),el('div',{},[el('strong',{text:t('route.'+route)}),el('p',{text:t('presentation.'+route+'Desc')})])
+        ]),
+        downloadActions(ctx.data,route,status),status
+      ]);
+    })
   ]);
 }
-
 export function presentationPage(ctx,route){
-  const data=ctx.data, items=data.presentations, index=clampIndex(ctx.state.positions[route],items.length);
-  const slide=items[index], personal=route==='rehearsal';
-  const content=personal?[
-    el('small',{className:'slide-kicker',text:t('presentation.private')}),
-    el('h3',{className:'slide-heading'},[highlight(slide.title,data.highlights)]),
-    el('p',{className:'speaking-script'},[highlight(slide.script,data.highlights)])
-  ]:[
-    el('small',{className:'slide-kicker',text:t('presentation.slide',{number:index+1})}),
-    el('h3',{className:'slide-heading'},[highlight(slide.title,data.highlights)]),
-    el('p',{className:'slide-subtitle'},[highlight(slide.subtitle,data.highlights)]),
-    el('div',{className:'slide-points'},slide.points.map((point,i)=>el('div',{className:'slide-point'},[
-      el('span',{className:'point-number',text:i+1}),el('p',{},[highlight(point,data.highlights)])
-    ]))),
-    slide.source?el('small',{className:'reference',text:t('presentation.source')+': '+slide.source}):null
-  ];
-  const body=el('article',{className:'presentation-slide '+(personal?'personal-slide':'committee-slide'),attrs:{lang:data.locale,dir:data.direction}},content);
+  const data=ctx.data,items=data.presentations,index=clampIndex(ctx.state.positions[route],items.length),slide=items[index];
+  const translate=translator(data), labels={source:translate('presentation.source'),private:translate('presentation.private')};
+  const model=slideModel(slide,index,items.length,route,labels);
+  const canvas=renderSlideCanvas(model,data.highlights);
+  canvas.className='deck-canvas';canvas.setAttribute('role','img');
+  canvas.setAttribute('aria-label',[slide.title,route==='rehearsal'?slide.script:slide.subtitle+' '+slide.points.join('؛ ')].join(' — '));
+  const body=el('article',{className:'deck-preview'},[canvas]);
+  const status=el('p',{className:'notice',attrs:{role:'status'}});
   return pager({title:t('route.'+route),items,index,onBack:()=>ctx.navigate('presentation'),body,
-    controls:[{key:'fullscreen',symbol:'fullscreen',label:t('common.fullscreen'),build:()=>action(t('common.fullscreen'),()=>{const target=document.getElementById('content');if(document.fullscreenElement)document.exitFullscreen?.();else target.requestFullscreen?.().catch(()=>{});})}],
+    controls:[
+      {key:'download',symbol:'download',label:t('presentation.download'),build:()=>el('div',{className:'deck-download-panel'},[downloadActions(data,route,status),status])},
+      {key:'fullscreen',symbol:'fullscreen',label:t('common.fullscreen'),build:()=>action(t('common.fullscreen'),()=>{const target=document.getElementById('content');if(document.fullscreenElement)document.exitFullscreen?.();else target.requestFullscreen?.().catch(()=>{});})}
+    ],
     onMove:value=>{ctx.setPosition(route,clampIndex(value,items.length));ctx.render();}});
 }

@@ -20,3 +20,14 @@ export function highlight(text,lexicon){
   }
   fragment.append(document.createTextNode(text.slice(last)));return fragment;
 }
+
+export function highlightSegments(text,lexicon){
+  if(!lexicon)return [{text:String(text),kind:null}];
+  const {regex,lookup}=compile(lexicon);const result=[];let last=0;
+  for(const m of String(text).matchAll(regex)){
+    if(m.index>last)result.push({text:text.slice(last,m.index),kind:null});
+    result.push({text:m[0],kind:lookup.get(m[0])||'number'});last=m.index+m[0].length;
+  }
+  if(last<text.length)result.push({text:text.slice(last),kind:null});
+  return result;
+}

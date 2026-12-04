@@ -1,0 +1,10 @@
+// PresentationML entrance effect: starts with the slide, without requiring an extra click.
+export function entranceFade(shapeId,duration){
+  const target='<p:tgtEl><p:spTgt spid="'+shapeId+'"/></p:tgtEl>';
+  const effect='<p:set><p:cBhvr><p:cTn id="6" dur="1" fill="hold"><p:stCondLst><p:cond delay="0"/></p:stCondLst></p:cTn>'+target+'<p:attrNameLst><p:attrName>style.visibility</p:attrName></p:attrNameLst></p:cBhvr><p:to><p:strVal val="visible"/></p:to></p:set>'+
+    '<p:animEffect transition="in" filter="fade"><p:cBhvr><p:cTn id="7" dur="'+duration+'"/>'+target+'</p:cBhvr></p:animEffect>';
+  const leaf='<p:par><p:cTn id="5" presetID="10" presetClass="entr" presetSubtype="0" fill="hold" nodeType="withEffect"><p:stCondLst><p:cond delay="0"/></p:stCondLst><p:childTnLst>'+effect+'</p:childTnLst></p:cTn></p:par>';
+  const inner='<p:par><p:cTn id="4" fill="hold"><p:stCondLst><p:cond delay="0"/></p:stCondLst><p:childTnLst>'+leaf+'</p:childTnLst></p:cTn></p:par>';
+  const outer='<p:par><p:cTn id="3" fill="hold"><p:stCondLst><p:cond delay="indefinite"/><p:cond evt="onBegin" delay="0"><p:tn val="2"/></p:cond></p:stCondLst><p:childTnLst>'+inner+'</p:childTnLst></p:cTn></p:par>';
+  return '<p:timing><p:tnLst><p:par><p:cTn id="1" dur="indefinite" restart="never" nodeType="tmRoot"><p:childTnLst><p:seq concurrent="1" nextAc="seek"><p:cTn id="2" dur="indefinite" nodeType="mainSeq"><p:childTnLst>'+outer+'</p:childTnLst></p:cTn><p:prevCondLst><p:cond evt="onPrev" delay="0"><p:tgtEl><p:sldTgt/></p:tgtEl></p:cond></p:prevCondLst><p:nextCondLst><p:cond evt="onNext" delay="0"><p:tgtEl><p:sldTgt/></p:tgtEl></p:cond></p:nextCondLst></p:seq></p:childTnLst></p:cTn></p:par></p:tnLst><p:bldLst><p:bldP spid="'+shapeId+'" grpId="0"/></p:bldLst></p:timing>';
+}

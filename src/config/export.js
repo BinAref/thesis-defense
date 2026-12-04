@@ -1,11 +1,14 @@
 export const EXPORT_FILES = {
   guide: 'thesis-defense-study.docx',
   committee: 'thesis-defense-committee.pptx',
-  rehearsal: 'thesis-defense-rehearsal.pptx'
+  rehearsal: 'thesis-defense-rehearsal.pptx',
+  committeePdf: 'thesis-defense-committee.pdf',
+  rehearsalPdf: 'thesis-defense-rehearsal.pdf'
 };
 export const MIME = {
   docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-  pptx: 'application/vnd.openxmlformats-officedocument.presentationml.presentation'
+  pptx: 'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+  pdf: 'application/pdf'
 };
 export const DOCUMENT_THEME = {
   font: 'Arial', ink: '18352E', accent: '176B58', muted: '52657A',

@@ -1,7 +1,7 @@
 import { t,contentTranslate } from '../core/i18n.js';
 import { el } from '../core/dom.js';
 import { icon } from '../components/icons.js';
-import { downloadGuide,downloadPresentation,printGuide } from '../services/export/download.js';
+import { downloadGuide,downloadPresentation,downloadPresentationPdf,printGuide } from '../services/export/download.js';
 
 export function filesPage(ctx){
   const data=ctx.data, translate=(key,values)=>contentTranslate(data.locale,key,values);
@@ -11,7 +11,9 @@ export function filesPage(ctx){
     ['book','files.word',()=>downloadGuide(data,translate)],
     ['print','files.pdf',()=>printGuide(data,translate)],
     ['presentation','files.committee',()=>downloadPresentation(data,'committee',translate)],
-    ['presentation','files.rehearsal',()=>downloadPresentation(data,'rehearsal',translate)]
+    ['download','files.committeePdf',()=>downloadPresentationPdf(data,'committee',translate)],
+    ['presentation','files.rehearsal',()=>downloadPresentation(data,'rehearsal',translate)],
+    ['download','files.rehearsalPdf',()=>downloadPresentationPdf(data,'rehearsal',translate)]
   ];
   return el('section',{className:'directory-view'},[
     el('h2',{className:'directory-title',text:t('files.heading')}),

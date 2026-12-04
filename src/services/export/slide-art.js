@@ -36,7 +36,7 @@ export function drawArtwork(ctx,node){
     for(let i=-70;i<=170;i+=12){ctx.beginPath();ctx.moveTo(i,0);ctx.lineTo(i-100,100);ctx.stroke();}
     ctx.globalAlpha=.22;ctx.beginPath();ctx.arc(50,50,38,0,Math.PI*2);ctx.stroke();
     ctx.beginPath();ctx.arc(50,50,44,0,Math.PI*2);ctx.stroke();ctx.restore();
-    ctx.translate(18,18);ctx.scale(.64,.64);
+    ctx.translate(50,50);const aspect=Math.min(w,h);ctx.scale(aspect/w*.64,aspect/h*.64);ctx.translate(-50,-50);
   }else{
     ctx.fillStyle=hex(panel);rounded(ctx,0,0,100,100,22);ctx.fill();ctx.translate(14,14);ctx.scale(.72,.72);
   }
