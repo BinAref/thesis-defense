@@ -1,0 +1,11 @@
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --surface: #101d1a; --surface-card: #1c302a; --surface-raised: #28453d;
+  --text: #e8f5ef; --text-muted: #bdcfc7; --border: #3d5a51;
+  --primary: #79d8ba; --on-primary: #102c24;
+  --hero: #24483c; --on-hero: #f2fff8; --hero-muted: #b8e4d3;
+  --concept: #79d8ba; --theory: #9ccaff; --rule: #d6b0ff;
+  --number: #ffd27c; --warning: #ffa8ac; --muted: #b8c8d8;
+  --number-bg: #4b3e28; --overlay: #00000099;
+  --shadow: none; --shadow-menu: 0 12px 30px #00000066;
+}
