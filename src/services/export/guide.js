@@ -8,6 +8,7 @@ export function guideRecords(data, translate){
     for(const lesson of data.sections[id]||[]){
       records.push({kind:'Heading2',text:lesson.title});
       for(const text of lesson.paragraphs)records.push({kind:'Normal',text});
+      if(lesson.source)records.push({kind:'Note',text:translate('question.source')+' '+lesson.source});
     }
   }
   records.push({kind:'Heading1',text:translate('export.questions')});
