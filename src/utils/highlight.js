@@ -15,7 +15,7 @@ export function highlight(text,lexicon){
   const fragment=document.createDocumentFragment(),{regex,lookup}=compile(lexicon);let last=0;
   for(const m of String(text).matchAll(regex)){
     fragment.append(document.createTextNode(text.slice(last,m.index)));
-    const kind=lookup.get(m[0])||'number', node=document.createElement(kind==='number'?'mark':'span');
+    const kind=lookup.get(m[0])||'number', node=document.createElement(kind==='number'?'mark':'strong');
     node.className='highlight highlight-'+kind;node.textContent=m[0];fragment.append(node);last=m.index+m[0].length;
   }
   fragment.append(document.createTextNode(text.slice(last)));return fragment;

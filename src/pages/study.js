@@ -2,13 +2,14 @@ import { SECTION_TONES } from '../config/app.js';
 import { t,language } from '../core/i18n.js';
 import { splitText,containsSearch,clampIndex } from '../utils/text.js';
 import { pager,searchPanel } from '../components/pager.js';
-import { studyCard,textBlock,mindMap } from '../components/cards.js';
+import { studyCard,textBlock } from '../components/cards.js';
+import { mindMap } from '../components/mind-map.js';
 
 export function studyPage(ctx,route){
   const data=ctx.data;
   const query=ctx.state.searches[route]||'';
   const items=data.sections[route].flatMap((lesson,i)=>{
-    if(route==='maps')return [{id:lesson.id,title:lesson.title,steps:lesson.paragraphs.flatMap(p=>p.split(' ← ')),meta:t('study.map',{number:i+1})}];
+    if(route==='maps')return [{id:lesson.id,title:lesson.title,map:lesson.map,steps:lesson.paragraphs,meta:t('study.map',{number:i+1})}];
     const parts=lesson.paragraphs.flatMap(p=>splitText(p));
     return parts.map((text,j)=>({id:lesson.id+'-'+(j+1),title:lesson.title,text,meta:t('study.lesson',{lesson:i+1,part:j+1,total:parts.length})}));
   }).filter(item=>containsSearch(item.title+' '+(item.text||item.steps?.join(' ')||''),query));
@@ -21,6 +22,6 @@ export function studyPage(ctx,route){
     onMove:value=>{ctx.setPosition(route,clampIndex(value,items.length));ctx.render();},
     controls:[{key:'search',symbol:'search',label:t('common.search'),build:()=>searchPanel(query,updateQuery)}],
     notice,onReset:()=>updateQuery(''),
-    body:current?studyCard({title:current.title,meta:current.meta,tone:SECTION_TONES[route]||'concept',data,children:[route==='maps'?mindMap(current.steps,data):textBlock(current.text,data)]}):null
+    body:current?studyCard({title:current.title,meta:current.meta,tone:SECTION_TONES[route]||'concept',data,children:[route==='maps'?mindMap(current.map,data):textBlock(current.text,data)]}):null
   });
 }

@@ -1,11 +1,11 @@
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --surface: #101d1a; --surface-card: #1c302a; --surface-raised: #28453d;
-  --text: #e8f5ef; --text-muted: #bdcfc7; --border: #3d5a51;
-  --primary: #79d8ba; --on-primary: #102c24;
-  --hero: #24483c; --on-hero: #f2fff8; --hero-muted: #b8e4d3;
-  --concept: #79d8ba; --theory: #9ccaff; --rule: #d6b0ff;
-  --number: #ffd27c; --warning: #ffa8ac; --muted: #b8c8d8;
-  --number-bg: #4b3e28; --overlay: #00000099;
-  --shadow: none; --shadow-menu: 0 12px 30px #00000066;
+  --surface: #080808; --surface-card: #141414; --surface-raised: #222222;
+  --text: #f4f4f5; --text-muted: #b6b6bd; --border: #37373b;
+  --primary: #84dbc3; --on-primary: #081a16;
+  --hero: #191919; --on-hero: #ffffff; --hero-muted: #b3c9c3;
+  --concept: #83dfbf; --theory: #a5caff; --rule: #dfbfff;
+  --number: #ffd78b; --warning: #ffb0b0; --muted: #c1c6d0;
+  --number-bg: #302619; --overlay: #000000bb;
+  --shadow: none; --shadow-menu: 0 12px 30px #00000099;
 }

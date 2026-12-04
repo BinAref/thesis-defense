@@ -15,7 +15,3 @@ export function textBlock(text,data,label){
     label?el('small',{className:'block-label',text:label}):null,el('p',{},[highlight(text,data.highlights)])
   ]);
 }
-export function mindMap(steps,data){
-  const nodes=[];steps.forEach((step,i)=>{if(i)nodes.push(el('span',{className:'map-arrow',text:'↓',attrs:{'aria-hidden':'true'}}));nodes.push(el('div',{className:'map-node'},[highlight(step,data.highlights)]));});
-  return el('div',{className:'mind-map',attrs:{lang:data.locale,dir:data.direction}},nodes);
-}
