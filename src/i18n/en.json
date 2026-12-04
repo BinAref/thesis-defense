@@ -104,8 +104,8 @@
   "offline.erased": "Local app data cleared. Close and uninstall the app.",
   "offline.uninstall": "Uninstalling alone does not guarantee that site data is removed in every browser.",
   "offline.unsupported": "This browser does not support offline caching.",
-  "presentation.committeeDesc": "31 main slides and 10 backup defense slides, with speaker notes.",
-  "presentation.rehearsalDesc": "41 synchronized slides with speaking script and scientific responses.",
+  "presentation.committeeDesc": "34 committee slides, with separate visual objects, PowerPoint animation and speaker notes.",
+  "presentation.rehearsalDesc": "Previous 41-slide study deck, separate from the new official presentation.",
   "presentation.private": "Personal speaking script — not for the committee screen",
   "presentation.slide": "Slide {number}",
   "presentation.notes": "Speaking script",
@@ -145,10 +145,10 @@
   "route.practice-session": "Practice session",
   "home.questions": "questions",
   "home.maps": "maps",
-  "home.slides": "slides",
+  "home.slides": "committee slides",
   "settings.update": "Update without losing progress",
   "offline.checking": "Checking for updates…",
-  "offline.current": "Version checked. Reopen the app without deleting your progress.",
+  "offline.current": "Checked the deployed version online. You are using the latest available release.",
   "offline.updating": "Installing the new version…",
   "offline.updateError": "Update unavailable. Check your connection and retry.",
   "practice.intro": "Choose an examiner profile. Up to 12 nonrepeating questions are drawn from the existing bank, prioritizing unmastered questions. This is practice, not a prediction.",
@@ -165,5 +165,5 @@
   "practice.pool": "{count} questions",
   "practice.reviewed": "Reviewed {done} of {total} answers this session",
   "practice.finish": "Finish and choose another examiner",
-  "presentation.structure": "{main} main slides + {appendix} backup slides. Original downloads include both."
+  "presentation.structure": "New committee presentation: {main} slides. Previous study deck: {appendix} slides."
 }

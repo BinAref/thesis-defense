@@ -1,5 +1,5 @@
 self.TD_RELEASE = {
-  "cacheName": "thesis-defense-v13",
+  "cacheName": "thesis-defense-v14",
   "prefix": "thesis-defense-",
   "files": [
     "./",
@@ -81,15 +81,17 @@ self.TD_RELEASE = {
     "src/services/export/slide-canvas.js",
     "src/services/export/pptx-motion.js",
     "src/services/export/pdf.js",
-    "documents/presentations/committee.pptx",
     "documents/presentations/rehearsal.pptx",
-    "documents/presentations/committee.pdf",
     "documents/presentations/rehearsal.pdf",
     "assets/images/slide-art-sprite.jpg",
     "src/services/export/slide-assets.js",
     "content/ar/questions-9.json",
     "content/ar/questions-10.json",
     "content/ar/questions-11.json",
-    "src/pages/practice.js"
+    "src/pages/practice.js",
+    "content/ar/committee-presentations.json",
+    "assets/images/committee-preview-v14.jpg",
+    "documents/presentations/committee-v14.pptx",
+    "documents/presentations/committee-v14.pdf"
   ]
 };

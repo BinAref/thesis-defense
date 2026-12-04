@@ -51,14 +51,15 @@ async function boot(){
   });
   document.addEventListener('keydown',event=>{
     if(!['committee','rehearsal'].includes(route)||event.target?.matches?.('input,select,textarea,button'))return;
-    const last=data.presentations.length-1,current=clampIndex(state.positions[route],data.presentations.length);
+    const slides=route==='committee'?data.committeePresentations:data.presentations;
+    const last=slides.length-1,current=clampIndex(state.positions[route],slides.length);
     let next=current;
     if(['ArrowRight','PageDown',' '].includes(event.key))next=current+1;
     else if(['ArrowLeft','PageUp'].includes(event.key))next=current-1;
     else if(event.key==='Home')next=0;
     else if(event.key==='End')next=last;
     else return;
-    event.preventDefault();ctx.setPosition(route,clampIndex(next,data.presentations.length));ctx.render();
+    event.preventDefault();ctx.setPosition(route,clampIndex(next,slides.length));ctx.render();
   });
   ctx.render();
 }

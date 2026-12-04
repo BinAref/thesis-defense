@@ -1,9 +1,8 @@
-// Release v13 — refresh imported cache manifest immediately.
+// Release v14 — cache every resource before activating the new release.
 importScripts('src/config/precache.js');
 const CACHE=self.TD_RELEASE.cacheName;
 const ROOT=new URL('./',self.location.href);
 const READY=new URL('__offline_ready__',ROOT).href;
-
 self.addEventListener('install',event=>{
   event.waitUntil((async()=>{
     const cache=await caches.open(CACHE);
@@ -22,13 +21,10 @@ self.addEventListener('activate',event=>{
 self.addEventListener('fetch',event=>{
   const request=event.request,url=new URL(request.url);
   if(request.method!=='GET'||url.origin!==ROOT.origin||!url.pathname.startsWith(ROOT.pathname))return;
+  if(url.searchParams.has('refresh')){event.respondWith(fetch(request,{cache:'no-store'}));return;}
   event.respondWith((async()=>{
-    const cached=await caches.match(request,{cacheName:CACHE});
-    if(cached)return cached;
-    if(request.mode==='navigate'){
-      const shell=await caches.match(new URL('index.html',ROOT).href,{cacheName:CACHE});
-      if(shell)return shell;
-    }
+    const cached=await caches.match(request,{cacheName:CACHE});if(cached)return cached;
+    if(request.mode==='navigate'){const shell=await caches.match(new URL('index.html',ROOT).href,{cacheName:CACHE});if(shell)return shell;}
     return fetch(request);
   })());
 });

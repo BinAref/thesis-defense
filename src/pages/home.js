@@ -9,7 +9,7 @@ export function homePage(ctx){
       el('h2',{text:t('home.heading')}),el('p',{text:t('app.subtitle')}),
       el('progress',{attrs:{max:total,value:done,'aria-label':t('home.progress',{done,total})}}),
       el('small',{text:t('home.progress',{done,total})}),
-      el('div',{className:'home-counts'},[[total,'home.questions'],[ctx.data.sections.maps.length,'home.maps'],[ctx.data.presentations.length,'home.slides']].map(([n,key])=>el('span',{},[el('strong',{text:n}),el('small',{text:t(key)})])))
+      el('div',{className:'home-counts'},[[total,'home.questions'],[ctx.data.sections.maps.length,'home.maps'],[ctx.data.committeePresentations.length,'home.slides']].map(([n,key])=>el('span',{},[el('strong',{text:n}),el('small',{text:t(key)})])))
     ]),
     el('div',{className:'home-grid'},HOME_TILES.map(([route,symbol,tone])=>tile(t('route.'+route),symbol,tone,()=>ctx.navigate(route)))),
     el('div',{className:'home-actions'},[action(t('home.start'),()=>ctx.navigate('preparation'),{className:'button primary start-button'}),action(t('route.practice'),()=>ctx.navigate('practice'),{className:'button start-button'})])

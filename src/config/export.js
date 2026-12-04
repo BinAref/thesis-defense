@@ -22,6 +22,8 @@ export const DECK = {
 };
 
 export const STATIC_PRESENTATIONS = {
-  committee: {pptx:'documents/presentations/committee.pptx',pdf:'documents/presentations/committee.pdf'},
+  committee: {pptx:'documents/presentations/committee-v14.pptx',pdf:'documents/presentations/committee-v14.pdf'},
   rehearsal: {pptx:'documents/presentations/rehearsal.pptx',pdf:'documents/presentations/rehearsal.pdf'}
 };
+
+export const COMMITTEE_PREVIEW = { path:'assets/images/committee-preview-v14.jpg', width:800,height:450,columns:4,rows:9 };
