@@ -32,7 +32,11 @@ export function createOfflineManager(onErase){
       if(pending){status.textContent=t('offline.updating');await new Promise((resolve,reject)=>{const check=()=>{if(pending.state==='activated')resolve();else if(pending.state==='redundant')reject(Error('Update failed'));};pending.addEventListener('statechange',check);check();});if(!reloading){reloading=true;location.reload();}}
       else if(remoteRelease.cacheName!==CACHE_NAME){
         if(await caches.has(remoteRelease.cacheName)){location.reload();}else throw Error('New release not installed');
-      }else {status.textContent=t('offline.current');}
+      }else {
+        if(!registration.active)throw Error('No active worker');
+        await new Promise((resolve,reject)=>{const channel=new MessageChannel(),timer=setTimeout(()=>{channel.port1.close();reject(Error('Refresh timed out'));},90000);channel.port1.onmessage=e=>{clearTimeout(timer);channel.port1.close();if(e.data?.ok)resolve();else reject(Error(e.data?.error||'Refresh failed'));};registration.active.postMessage({type:'refresh-cache'},[channel.port2]);});
+        status.textContent=t('offline.current');reloading=true;location.reload();
+      }
     }catch(error){console.error(error);status.textContent=t('offline.updateError');}finally{updating=false;}
   }
   return {open:()=>dialog.showModal(),update};

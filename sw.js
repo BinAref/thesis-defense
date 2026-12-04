@@ -1,4 +1,4 @@
-// Release v15 — cache every resource before activating the new release.
+// Release v16 — cache every resource before activating the new release.
 importScripts('src/config/precache.js');
 const CACHE=self.TD_RELEASE.cacheName;
 const ROOT=new URL('./',self.location.href);
@@ -27,4 +27,16 @@ self.addEventListener('fetch',event=>{
     if(request.mode==='navigate'){const shell=await caches.match(new URL('index.html',ROOT).href,{cacheName:CACHE});if(shell)return shell;}
     return fetch(request);
   })());
+});
+
+self.addEventListener('message',event=>{
+  if(event.data?.type!=='refresh-cache'||!event.ports[0])return;
+  event.waitUntil((async()=>{const port=event.ports[0];try{
+    const nonce=Date.now().toString();
+    const freshUrl=path=>{const url=new URL(path,ROOT);url.searchParams.set('refresh',nonce);return url;};
+    const manifest=await fetch(freshUrl('src/config/precache.js'),{cache:'no-store'});
+    if(!manifest.ok||!(await manifest.text()).includes('"'+CACHE+'"'))throw Error('New release available; retry update');
+    const entries=await Promise.all(self.TD_RELEASE.files.map(async path=>{const response=await fetch(freshUrl(path),{cache:'no-store'});if(!response.ok)throw Error('Unavailable: '+path);return [new URL(path,ROOT).href,response];}));
+    const cache=await caches.open(CACHE);await Promise.all(entries.map(([url,response])=>cache.put(url,response)));await cache.put(READY,new Response('ready'));port.postMessage({ok:true});
+  }catch(error){port.postMessage({ok:false,error:String(error.message||error)});}})());
 });

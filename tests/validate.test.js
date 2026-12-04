@@ -97,7 +97,7 @@ test('mock examiner uses unique questions and prioritizes unmastered',async()=>{
   assert.ok(selected.every(id=>Number(id)>=3&&Number(id)<15));
 });
 
-test('official committee deck has independent 34-slide catalog and versioned binaries',async()=>{
-  const c=await json('content/ar/committee-presentations.json');assert.equal(c.length,34);assert.equal(new Set(c.map(x=>x.id)).size,34);assert.ok(c.every(x=>x.title&&x.script&&Array.isArray(x.points)));
+test('official committee deck has independent 30-slide catalog and versioned binaries',async()=>{
+  const c=await json('content/ar/committee-presentations.json');assert.equal(c.length,30);assert.equal(new Set(c.map(x=>x.id)).size,30);assert.ok(c.every(x=>x.title&&x.script&&Array.isArray(x.points)));
   const {STATIC_PRESENTATIONS,COMPONENT_LIBRARY,COMMITTEE_PREVIEW}=await import('../src/config/export.js');const ppt=await readFile(STATIC_PRESENTATIONS.committee.pptx);const pdf=await readFile(STATIC_PRESENTATIONS.committee.pdf);assert.equal(ppt.subarray(0,2).toString(),'PK');assert.equal(pdf.subarray(0,5).toString(),'%PDF-');assert.equal((await readFile(COMPONENT_LIBRARY)).subarray(0,2).toString(),'PK');assert.equal((await readFile(COMMITTEE_PREVIEW.path)).subarray(0,2).toString('hex'),'ffd8');
 });

@@ -22,10 +22,11 @@ export const DECK = {
 };
 
 export const STATIC_PRESENTATIONS = {
-  committee: {pptx:'documents/presentations/committee-v14.pptx',pdf:'documents/presentations/committee-v14.pdf'},
+  committee: {pptx:'documents/presentations/committee-v16.pptx',pdf:'documents/presentations/committee-v16.pdf'},
   rehearsal: {pptx:'documents/presentations/rehearsal.pptx',pdf:'documents/presentations/rehearsal.pdf'}
 };
 
-export const COMMITTEE_PREVIEW = { path:'assets/images/committee-preview-v14.jpg', width:800,height:450,columns:4,rows:9 };
+export const COMMITTEE_PREVIEW = {path:'assets/images/committee-preview-v16.jpg',width:640,height:360,columns:5,rows:6};
 
-export const COMPONENT_LIBRARY = 'documents/presentations/component-library-v14.zip';
+export const COMPONENT_LIBRARY = 'documents/presentations/visual-assets-part1.zip';
+export const COMPONENT_LIBRARY_PART2 = 'documents/presentations/visual-assets-part2.zip';

@@ -32,7 +32,7 @@ function downloadActions(data,route,status){
 export function presentationMenu(ctx){
   return el('section',{className:'directory-view'},[
     el('h2',{className:'directory-title',text:t('route.presentation')}),
-    el('p',{className:'notice',text:t('presentation.structure',{main:ctx.data.committeePresentations.length,appendix:ctx.data.presentations.length})}),
+    el('p',{className:'notice',text:t('presentation.structure',{main:ctx.data.committeePresentations.length,rehearsal:ctx.data.presentations.length})}),
     ...['committee','rehearsal'].map(route=>{
       const status=el('p',{className:'notice',attrs:{role:'status'}});
       return el('article',{className:'deck-option',attrs:{'data-tone':route==='committee'?'concept':'rule'}},[
@@ -41,7 +41,8 @@ export function presentationMenu(ctx){
         ]),
         downloadActions(ctx.data,route,status),status
       ]);
-    })
+    }),
+    el('article',{className:'deck-option'},[el('strong',{text:t('presentation.assetsTitle')}),...['1','2'].map(n=>el('a',{className:'button',text:t('presentation.assets'+n),attrs:{href:new URL('../../documents/presentations/visual-assets-part'+n+'.zip',import.meta.url).href,download:'visual-assets-part'+n+'.zip'}}))])
   ]);
 }
 export function presentationPage(ctx,route){
