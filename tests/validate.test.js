@@ -16,7 +16,7 @@ test('locale keys match and registry labels exist',async()=>{
   for(const id of THEMES)assert.ok(ar['theme.'+id]);
   for(const id of Object.keys(LOCALES))assert.ok(ar['language.'+id]);
 });
-test('study content preserves unique IDs and all 176 questions',async()=>{
+test('study content preserves unique IDs and all 235 questions',async()=>{
   assert.equal(SECTION_IDS.length,14);
   const ids=new Set();
   for(const id of SECTION_IDS){
@@ -26,10 +26,10 @@ test('study content preserves unique IDs and all 176 questions',async()=>{
     }
   }
   const batches=await Promise.all(Array.from({length:CONTENT_SETS.ar.questionFiles},(_,i)=>json('content/ar/questions-'+(i+1)+'.json')));
-  const questions=batches.flat();assert.equal(questions.length,176);
-  assert.equal(new Set(questions.map(q=>q.id)).size,176);
+  const questions=batches.flat();assert.equal(questions.length,235);
+  assert.equal(new Set(questions.map(q=>q.id)).size,235);
   assert.ok(questions.every(q=>q.question&&q.answer&&q.category&&typeof q.source==='string'));
-  assert.equal(questions.filter(q=>q.category==='critical').length,26);
+  assert.equal(questions.filter(q=>q.category==='critical').length,47);
 });
 test('pagination and search preserve words',()=>{
   const text='اقتصاديات الأمن السيبراني في اليمن من منظور الاقتصاد الإسلامي';
@@ -59,9 +59,9 @@ test('Office exports have valid ZIP signatures and CRC',async()=>{
   }
 });
 
-test('visual maps use 12 records and seven meaningful layouts',async()=>{
+test('visual maps use 18 records and seven meaningful layouts',async()=>{
   const maps=await json('content/ar/maps.json');
-  assert.equal(maps.lessons.length,12);
+  assert.equal(maps.lessons.length,18);
   assert.equal(new Set(maps.lessons.map(l=>l.map.layout)).size,7);
   assert.ok(maps.lessons.every(l=>l.map.nodes.length>1&&l.map.nodes.every(n=>n.label&&n.icon&&n.tone)&&l.map.takeaway));
 });

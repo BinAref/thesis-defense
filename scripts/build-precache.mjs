@@ -11,5 +11,5 @@ const content=Object.keys(CONTENT_SETS).flatMap(id=>{
   const set=CONTENT_SETS[id],base='content/'+id+'/';
   return [...set.sections.map(section=>base+section+'.json'),...Array.from({length:set.questionFiles},(_,i)=>base+'questions-'+(i+1)+'.json'),base+'highlights.json',base+'presentations.json'];
 });
-const paths=[...new Set(['./','index.html','manifest.webmanifest',...source,...assets,...content])].sort();
+const paths=[...new Set(['./','index.html','manifest.webmanifest',...source,...assets,...content,...(await walk('documents')).filter(path=>/\.(pdf|pptx)$/.test(path))])].sort();
 await writeFile('src/config/precache.js','self.TD_RELEASE = '+JSON.stringify({cacheName:CACHE_NAME,prefix:CACHE_PREFIX,files:paths},null,2)+';\n');

@@ -1,4 +1,4 @@
-export const VERSION = '11';
+export const VERSION = '12';
 export const DEFAULT_LOCALE = 'ar';
 export const DEFAULT_THEME = 'system';
 export const LOCALES = {
@@ -8,7 +8,7 @@ export const LOCALES = {
 export const THEMES = ['system','light','dark','sand'];
 export const SECTION_IDS = ["summary","research","results","review","evidence","calculations","preparation","theory","comparison","yemen","roadmap","maps","enrichment","statistics"];
 export const CONTENT_SETS = {
-  ar: { direction: 'rtl', sections: SECTION_IDS, questionFiles: 8 }
+  ar: { direction: 'rtl', sections: SECTION_IDS, questionFiles: 11 }
 };
 export const HOME_TILES = [
   ['summary','book','concept'], ['library','layers','theory'],
