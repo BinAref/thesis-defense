@@ -1,1 +1,33 @@
-const CACHE='thesis-defense-v6';const ROOT=new URL('./',self.location.href);const CORE=["./","index.html","manifest.webmanifest","icon.svg","src/themes/tokens.css","src/themes/base.css","src/themes/study.css","src/themes/pager.css","src/themes/compact.css","src/core/content.js","src/i18n/ar.js","content/ar/summary.js","content/ar/research.js","content/ar/results.js","content/ar/review.js","content/ar/evidence.js","content/ar/calculations.js","content/ar/preparation.js","content/ar/theory.js","content/ar/comparison.js","content/ar/yemen.js","content/ar/roadmap.js","content/ar/maps.js","content/ar/enrichment.js","content/ar/statistics.js","content/ar/questions-1.js","content/ar/questions-2.js","content/ar/questions-3.js","content/ar/questions-4.js","content/ar/questions-5.js","content/ar/questions-6.js","content/ar/questions-7.js","content/ar/questions-8.js","src/core/content-adapter.js","src/core/app.js","src/services/offline.js","src/utils/highlight.js","src/pages/study.js","src/components/navigation.js"];self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(CACHE);await c.addAll(CORE.map(x=>new URL(x,ROOT).href));await self.skipWaiting()})()));self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('thesis-defense-')&&k!==CACHE)await caches.delete(k);await self.clients.claim()})()));self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==ROOT.origin||!u.pathname.startsWith(ROOT.pathname))return;e.respondWith((async()=>{const c=await caches.open(CACHE);try{const r=await fetch(e.request);if(r.ok&&r.status===200)await c.put(e.request,r.clone());return r}catch{const r=await c.match(e.request);if(r)return r;if(e.request.mode==='navigate')return await c.match(new URL('index.html',ROOT).href);return new Response('Offline resource unavailable',{status:503})}})())});
+importScripts('src/config/precache.js');
+const CACHE='thesis-defense-v7';
+const ROOT=new URL('./',self.location.href);
+const READY=new URL('__offline_ready__',ROOT).href;
+
+self.addEventListener('install',event=>{
+  event.waitUntil((async()=>{
+    const cache=await caches.open(CACHE);
+    await cache.addAll(self.TD_PRECACHE.map(path=>new Request(new URL(path,ROOT),{cache:'reload'})));
+    await cache.put(READY,new Response('ready'));
+    await self.skipWaiting();
+  })());
+});
+self.addEventListener('activate',event=>{
+  event.waitUntil((async()=>{
+    for(const key of await caches.keys())if(key.startsWith('thesis-defense-')&&key!==CACHE)await caches.delete(key);
+    await self.clients.claim();
+    for(const client of await self.clients.matchAll({type:'window',includeUncontrolled:true}))client.postMessage({type:'offline-ready'});
+  })());
+});
+self.addEventListener('fetch',event=>{
+  const request=event.request,url=new URL(request.url);
+  if(request.method!=='GET'||url.origin!==ROOT.origin||!url.pathname.startsWith(ROOT.pathname))return;
+  event.respondWith((async()=>{
+    const cached=await caches.match(request,{cacheName:CACHE});
+    if(cached)return cached;
+    if(request.mode==='navigate'){
+      const shell=await caches.match(new URL('index.html',ROOT).href,{cacheName:CACHE});
+      if(shell)return shell;
+    }
+    return fetch(request);
+  })());
+});

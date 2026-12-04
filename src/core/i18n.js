@@ -20,3 +20,9 @@ export function t(key,values={}) {
 }
 export function language(){return active;}
 export function setLanguage(id){if(Object.hasOwn(LOCALES,id)&&id!==active){write(STORAGE.locale,id);location.reload();}}
+
+export function contentTranslate(locale,key,values={}) {
+  const catalog=locale===active?messages:fallback;
+  const template=catalog[key]??fallback[key]??key;
+  return template.replace(/\{([a-zA-Z0-9_]+)\}/g,(_,name)=>Object.hasOwn(values,name)?String(values[name]):'{'+name+'}');
+}

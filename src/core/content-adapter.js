@@ -1,1 +1,0 @@
-const data={sections:Object.fromEntries(Object.entries(studyContent.sections).map(([id,value])=>[localeCatalog[id],value])),questions:studyContent.questions};

@@ -1,0 +1,19 @@
+.print-document { display: none; }
+@media print {
+  html,body { height: auto; overflow: visible; background: var(--print-paper); color: var(--print-ink); }
+  #app,#content,.pager-view,.pager-stage,.directory-view,.home-view { display: block; height: auto; min-height: 0; max-width: none; overflow: visible; }
+  .app-header,.nav-slot,.page-toolbar,.tool-panel,.pager-progress,.pager-footer,.answer-controls,.app-dialog,button,input,select { display: none !important; }
+  .study-card,.presentation-slide,.study-block,.slide-point,.map-node {
+    box-shadow: none; border-color: var(--print-ink); background: var(--print-paper);
+    color: var(--print-ink); max-width: none;
+  }
+  .highlight,.slide-heading,.card-meta,.reference,.notice { color: var(--print-ink); background: none; }
+  .printing-guide #app { display: none !important; }
+  .print-document { display: block; font-family: var(--font-content); font-size: 12pt; line-height: 1.8; }
+  .print-document h1 { font-size: 22pt; margin-block-end: 18pt; }
+  .print-document h2 { font-size: 18pt; margin-block: 18pt 8pt; break-after: avoid; }
+  .print-document h3 { font-size: 14pt; margin-block: 12pt 5pt; break-after: avoid; }
+  .print-document p { margin-block: 0 8pt; white-space: pre-line; }
+  .print-document small { display: block; font-size: 10pt; margin-block-end: 8pt; }
+  @page { size: A4; margin: 16mm; }
+}
