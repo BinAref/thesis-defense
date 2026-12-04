@@ -32,8 +32,18 @@ export function drawArtwork(ctx,node){
   ctx.save();ctx.translate(x,y);ctx.scale(w/100,h/100);
   if(node.kind==='art'){
     ctx.fillStyle=hex(panel);rounded(ctx,0,0,100,100,9);ctx.fill();
-    ctx.save();ctx.strokeStyle=hex(color);ctx.globalAlpha=.15;ctx.lineWidth=.5;
-    for(let i=-70;i<=170;i+=12){ctx.beginPath();ctx.moveTo(i,0);ctx.lineTo(i-100,100);ctx.stroke();}
+    ctx.save();rounded(ctx,0,0,100,100,9);ctx.clip();ctx.strokeStyle=hex(color);ctx.globalAlpha=.15;ctx.lineWidth=.5;
+    if(['network','digital','shield','lock'].includes(name)){
+      for(let i=10;i<100;i+=15){for(let j=10;j<100;j+=15){ctx.beginPath();ctx.arc(i,j,.75,0,Math.PI*2);ctx.fillStyle=hex(color);ctx.fill();}}
+      for(let i=10;i<95;i+=30){ctx.beginPath();ctx.moveTo(i,0);ctx.lineTo(i,20);ctx.lineTo(i+15,20);ctx.lineTo(i+15,45);ctx.stroke();}
+    }else if(['finance','chart','wallet'].includes(name)){
+      for(let i=8;i<100;i+=14){ctx.beginPath();ctx.moveTo(0,i);ctx.lineTo(100,i);ctx.stroke();}
+      for(let i=8;i<100;i+=14){ctx.beginPath();ctx.moveTo(i,0);ctx.lineTo(i,100);ctx.stroke();}
+    }else if(['globe','map','roadmap','flag'].includes(name)){
+      for(let i=8;i<100;i+=12){ctx.beginPath();ctx.ellipse(50,50,i,i*.62,Math.PI/4,0,Math.PI*2);ctx.stroke();}
+    }else{
+      for(let i=-70;i<=170;i+=12){ctx.beginPath();ctx.moveTo(i,0);ctx.lineTo(i-100,100);ctx.stroke();}
+    }
     ctx.globalAlpha=.22;ctx.beginPath();ctx.arc(50,50,38,0,Math.PI*2);ctx.stroke();
     ctx.beginPath();ctx.arc(50,50,44,0,Math.PI*2);ctx.stroke();ctx.restore();
     ctx.translate(50,50);const aspect=Math.min(w,h);ctx.scale(aspect/w*.64,aspect/h*.64);ctx.translate(-50,-50);

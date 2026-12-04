@@ -14,8 +14,9 @@ export const DOCUMENT_THEME = {
   font: 'Arial', ink: '18352E', accent: '176B58', muted: '52657A',
   pageWidth: 11906, pageHeight: 16838, margin: 1134
 };
+import { SLIDE_THEME as S } from './slides.js';
 export const DECK = {
   width: 12192000, height: 6858000, font: 'Arial',
-  committee: { background:'F5F8F6', ink:'18352E', accent:'176B58', muted:'52657A', card:'FFFFFF', onAccent:'FFFFFF' },
-  rehearsal: { background:'143D34', ink:'F4FFF8', accent:'B8E4D3', muted:'D5E7DD', card:'23483D', onAccent:'143D34' }
+  committee: { background:S.paper, ink:S.ink, accent:S.teal, muted:S.muted, card:S.card, onAccent:S.onDark },
+  rehearsal: { background:S.deep, ink:S.onDark, accent:S.aqua, muted:S.lightMuted, card:S.navy, onAccent:S.deep }
 };

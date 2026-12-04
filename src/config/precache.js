@@ -1,5 +1,5 @@
 self.TD_RELEASE = {
-  "cacheName": "thesis-defense-v8",
+  "cacheName": "thesis-defense-v9",
   "prefix": "thesis-defense-",
   "files": [
     "./",
@@ -71,6 +71,15 @@ self.TD_RELEASE = {
     "content/ar/questions-7.json",
     "content/ar/questions-8.json",
     "content/ar/highlights.json",
-    "content/ar/presentations.json"
+    "content/ar/presentations.json",
+    "src/components/mind-map.js",
+    "src/themes/maps.css",
+    "src/themes/deck.css",
+    "src/config/slides.js",
+    "src/services/export/slide-layout.js",
+    "src/services/export/slide-art.js",
+    "src/services/export/slide-canvas.js",
+    "src/services/export/pptx-motion.js",
+    "src/services/export/pdf.js"
   ]
 };

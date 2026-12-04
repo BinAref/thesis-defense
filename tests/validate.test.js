@@ -58,3 +58,33 @@ test('Office exports have valid ZIP signatures and CRC',async()=>{
     assert.equal(view.getUint32(bytes.length-22,true),0x06054b50);
   }
 });
+
+test('visual maps use 12 records and seven meaningful layouts',async()=>{
+  const maps=await json('content/ar/maps.json');
+  assert.equal(maps.lessons.length,12);
+  assert.equal(new Set(maps.lessons.map(l=>l.map.layout)).size,7);
+  assert.ok(maps.lessons.every(l=>l.map.nodes.length>1&&l.map.nodes.every(n=>n.label&&n.icon&&n.tone)&&l.map.takeaway));
+});
+test('slide layout stays within the 16:9 canvas and covers both decks',async()=>{
+  const {slideModel}=await import('../src/services/export/slide-layout.js');
+  const slides=await json('content/ar/presentations.json');
+  assert.equal(new Set(slides.map(s=>s.design.layout)).size,9);
+  for(const mode of ['committee','rehearsal'])for(let i=0;i<slides.length;i++){
+    const model=slideModel(slides[i],i,slides.length,mode,{source:'Source',private:'Private'});
+    assert.equal(model.width/model.height,16/9);
+    for(const node of model.nodes)assert.ok(node.x>=0&&node.y>=0&&node.w>0&&node.h>0&&node.x+node.w<=model.width+0.01&&node.y+node.h<=model.height+0.01,slides[i].id+': '+JSON.stringify(node));
+    assert.ok(model.nodes.some(n=>n.kind==='art'||n.kind==='icon'));
+  }
+});
+test('direct PDF uses 20 page objects and exact cross-reference offsets',async()=>{
+  const {makePdf}=await import('../src/services/export/pdf.js');
+  const jpeg=Uint8Array.from([255,216,255,217]); // structural fixture only, not a rendered image
+  const pdf=makePdf(Array.from({length:20},()=>({width:1600,height:900,bytes:jpeg})));
+  const text=new TextDecoder('latin1').decode(pdf);
+  assert.ok(text.startsWith('%PDF-1.4'));
+  assert.equal((text.match(/\/Type \/Page\b/g)||[]).length,20);
+  const xref=Number(text.match(/startxref\n(\d+)/)[1]);
+  assert.equal(text.slice(xref,xref+4),'xref');
+  const offsets=text.slice(xref).split('\n').slice(3,65);
+  offsets.forEach((line,i)=>{const pos=Number(line.slice(0,10));assert.equal(text.slice(pos,pos+String(i+1).length+6),String(i+1)+' 0 obj');});
+});

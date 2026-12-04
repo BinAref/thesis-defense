@@ -1,4 +1,4 @@
-# Thesis Defense — architecture v8
+# Thesis Defense — architecture v9
 
 A dependency-free, mobile-first static PWA. No build step or backend is required for GitHub Pages.
 
@@ -16,7 +16,7 @@ A dependency-free, mobile-first static PWA. No build step or backend is required
 - `src/services/offline.js`: installation and scoped local-data removal.
 - `src/services/export/`: native Office Open XML generation, ZIP writer and PDF print view.
 - `src/config/export.js`: document/export appearance and filenames.
-- `content/ar/`: 14 study section JSON files, 8 question JSON batches (176 unique question IDs), semantic highlight dictionary and 20 presentation records. Each presentation record contains committee content and its personal speaking script.
+- `content/ar/`: 14 study section JSON files, 8 question JSON batches (176 unique question IDs), semantic highlight dictionary and 20 presentation records with layout metadata. Each presentation record contains committee content and its personal speaking script.
 - `assets/icons/`: SVG and 192/512px raster application icons.
 - `sw.js`, `src/config/precache.js`: versioned offline cache.
 
@@ -34,6 +34,10 @@ Create a CSS file following `light.css`, defining the semantic variables for `:r
 
 ## Release
 
-Run `npm test`, then `npm run precache`. Increment VERSION in `src/config/app.js` and regenerate precache. The worker reads its cache name from the generated release manifest. The service worker preloads the complete static app, both interface catalogs, all study data, and the export code. The generated DOCX and PPTX do not depend on a remote library. PDF is saved using the browser's print dialog. Browser-downloaded copies outside the site's storage are not removed by clearing site data.
+Run `npm test`, then `npm run precache`. Increment VERSION in `src/config/app.js` and regenerate precache. The worker reads its cache name from the generated release manifest. The service worker preloads the complete static app, both interface catalogs, all study data, and the export code. The generated DOCX and PPTX do not depend on a remote library. The study guide PDF is saved using the browser's print dialog. Both presentation PDFs are directly generated locally from the shared slide canvas as image-based PDF pages. Browser-downloaded copies outside the site's storage are not removed by clearing site data.
 
 The original pre-refactor code is available in Git history. The active project uses stable route IDs rather than translated labels.
+
+## Presentation pipeline (v9)
+
+`content/ar/presentations.json` -> `slide-layout.js` -> shared positioned model -> `slide-canvas.js` (web preview and PDF JPEG pages) or `pptx.js` (editable PowerPoint shapes and text runs, embedded original PNG art, native transitions and title entrance). `pdf.js` writes PDF objects and cross-reference offsets. `src/config/slides.js` owns the presentation palette and motion settings. The visual-map component consumes structured map metadata from maps.json, not embedded Arabic text.

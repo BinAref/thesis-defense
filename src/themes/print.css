@@ -17,3 +17,5 @@
   .print-document small { display: block; font-size: 10pt; margin-block-end: 8pt; }
   @page { size: A4; margin: 16mm; }
 }
+
+@media print { .deck-preview { height:auto; display:block; } .deck-canvas { max-width:100%; width:100%; height:auto; box-shadow:none; animation:none; } }

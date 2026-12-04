@@ -59,6 +59,10 @@ export function slideModel(slide,index,total,mode,labels){
       mark(d.icons?.[i]||'chart',x+w/2-42,332,84);
       text(metric.value,x+20,435,w-40,104,metrics.length===3?64:76,accent,{bold:true,align:'center',animate:false});
       text(metric.label,x+20,550,w-40,65,30,C.ink,{bold:true,align:'center'});
+      if(d.metrics.length===3&&slide.id==='slide-12'){
+        const fractions=[153/287,191/287,1],track=w-60;
+        rect(x+30,625,track,7,C.line,3);rect(x+30,625,track*fractions[i],7,accent,3);
+      }
     });
     if(d.note){rect(64,670,1472,126,C.tints.warning,18);mark('alert',1442,698,64,C.tones.warning);text(d.note,92,684,1310,98,32,C.tones.warning,{bold:true});}
   }else if(type==='timeline'){
