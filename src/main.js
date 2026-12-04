@@ -7,6 +7,7 @@ import { read,write,loadProgress } from './core/storage.js';
 import { routeFromHash,renderRoute } from './core/router.js';
 import { buildHeader,bottomNavigation } from './components/navigation.js';
 import { createOfflineManager } from './services/offline.js';
+import { preloadSlideArtwork } from './services/export/slide-assets.js';
 import { clampIndex } from './utils/text.js';
 
 const app=document.getElementById('app');
@@ -15,7 +16,7 @@ async function boot(){
   initTheme();
   const locale=await initLocale();
   app.replaceChildren(el('div',{className:'empty-state',text:t('app.loading'),attrs:{role:'status'}}));
-  const data=await loadContent(locale);
+  const [data]=await Promise.all([loadContent(locale),preloadSlideArtwork()]);
   let route=routeFromHash(location.hash);
   const storedPositions=read(STORAGE.positions,{});
   const state={progress:loadProgress(data.questions),positions:storedPositions&&typeof storedPositions==='object'?storedPositions:{},searches:{},filters:{}};

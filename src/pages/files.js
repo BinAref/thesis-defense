@@ -6,7 +6,7 @@ import { downloadGuide,downloadPresentation,downloadPresentationPdf,printGuide }
 export function filesPage(ctx){
   const data=ctx.data, translate=(key,values)=>contentTranslate(data.locale,key,values);
   const status=el('p',{className:'notice',attrs:{role:'status'}});
-  const run=fn=>()=>{status.textContent=t('files.generating');try{fn();status.textContent='';}catch(error){console.error(error);status.textContent=t('files.failed');}};
+  const run=fn=>async()=>{status.textContent=t('files.generating');try{await fn();status.textContent='';}catch(error){console.error(error);status.textContent=t('files.failed');}};
   const rows=[
     ['book','files.word',()=>downloadGuide(data,translate)],
     ['print','files.pdf',()=>printGuide(data,translate)],

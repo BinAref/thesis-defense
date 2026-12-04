@@ -104,8 +104,8 @@
   "offline.erased": "حذفت بيانات التطبيق المحلية. أغلق التطبيق ثم ألغ تثبيته.",
   "offline.uninstall": "إلغاء التثبيت وحده لا يضمن إزالة بيانات الموقع في جميع المتصفحات.",
   "offline.unsupported": "هذا المتصفح لا يدعم التخزين دون إنترنت.",
-  "presentation.committeeDesc": "عرض مختصر أمام اللجنة، دون نص الإلقاء الشخصي.",
-  "presentation.rehearsalDesc": "نص الإلقاء الكامل من افتتاح المناقشة إلى ختامها.",
+  "presentation.committeeDesc": "31 شريحة رئيسية و10 شرائح احتياطية للمناقشة، مع ملاحظات الإلقاء.",
+  "presentation.rehearsalDesc": "41 شريحة متزامنة، تتضمن نص الإلقاء والردود العلمية.",
   "presentation.private": "نسخة شخصية للإلقاء — لا تعرض أمام اللجنة",
   "presentation.slide": "الشريحة {number}",
   "presentation.notes": "نص الإلقاء",
@@ -115,9 +115,9 @@
   "files.pdf": "طباعة الدليل / حفظ PDF",
   "files.committee": "تنزيل عرض اللجنة PowerPoint",
   "files.rehearsal": "تنزيل نسخة الإلقاء PowerPoint",
-  "files.description": "ينشئ التطبيق العروض بصيغتي PowerPoint وPDF محليا. احفظ دليل المذاكرة PDF من نافذة الطباعة.",
-  "files.generating": "جار إنشاء الملف…",
-  "files.failed": "تعذر إنشاء الملف.",
+  "files.description": "تنزيل ملفات العرض الأصلية المصممة بصيغتي PowerPoint وPDF، المتاحة دون إنترنت بعد اكتمال التخزين. ينشأ دليل المذاكرة Word من المحتوى الحالي.",
+  "files.generating": "جار تجهيز الملف…",
+  "files.failed": "تعذر تجهيز الملف. تحقق من اكتمال التخزين دون إنترنت.",
   "export.guideTitle": "دليل الاستعداد لمناقشة الماجستير",
   "export.questions": "الأسئلة والأجوبة",
   "export.answer": "الإجابة",
@@ -138,5 +138,7 @@
   "presentation.pdf": "PDF (.pdf)",
   "presentation.preview": "معاينة",
   "presentation.reading": "وضع القراءة",
-  "presentation.slideView": "معاينة الشريحة"
+  "presentation.slideView": "معاينة الشريحة",
+  "presentation.appendix": "ملحق الأسئلة",
+  "presentation.main": "العرض الرئيسي"
 }

@@ -11,7 +11,7 @@ import { downloadPresentation,downloadPresentationPdf } from '../services/export
 function translator(data){return (key,values)=>contentTranslate(data.locale,key,values);}
 function downloadActions(data,route,status){
   const translate=translator(data);
-  function run(fn){return ()=>{status.textContent=t('files.generating');setTimeout(()=>{try{fn(data,route,translate);status.textContent='';}catch(error){console.error(error);status.textContent=t('files.failed');}},30);};}
+  function run(fn){return async()=>{status.textContent=t('files.generating');try{await fn(data,route,translate);status.textContent='';}catch(error){console.error(error);status.textContent=t('files.failed');}};}
   return el('div',{className:'deck-downloads'},[
     action(t('presentation.pptx'),run(downloadPresentation),{className:'button primary'}),
     action(t('presentation.pdf'),run(downloadPresentationPdf))
@@ -49,6 +49,7 @@ export function presentationPage(ctx,route){
   return pager({title:t('route.'+route),items,index,onBack:()=>ctx.navigate('presentation'),body,
     controls:[
       ...(personal?[{key:'reading',symbol:'book',label:t(reading?'presentation.slideView':'presentation.reading'),build:()=>action(t(reading?'presentation.slideView':'presentation.reading'),()=>{ctx.state.presentationReading=!reading;ctx.render();})}]:[]),
+      {key:'appendix',symbol:'list',label:t('presentation.appendix'),build:()=>action(t(slide.part==='appendix'?'presentation.main':'presentation.appendix'),()=>{ctx.setPosition(route,slide.part==='appendix'?0:items.findIndex(x=>x.part==='appendix'));ctx.render();})},
       {key:'download',symbol:'download',label:t('presentation.download'),build:()=>el('div',{className:'deck-download-panel'},[downloadActions(data,route,status),status])},
       {key:'fullscreen',symbol:'fullscreen',label:t('common.fullscreen'),build:()=>action(t('common.fullscreen'),()=>{const target=document.getElementById('content');if(document.fullscreenElement)document.exitFullscreen?.();else target.requestFullscreen?.().catch(()=>{});})}
     ],

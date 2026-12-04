@@ -104,8 +104,8 @@
   "offline.erased": "Local app data cleared. Close and uninstall the app.",
   "offline.uninstall": "Uninstalling alone does not guarantee that site data is removed in every browser.",
   "offline.unsupported": "This browser does not support offline caching.",
-  "presentation.committeeDesc": "Concise slides for the committee, without the personal speaking script.",
-  "presentation.rehearsalDesc": "Full speaking script from opening to closing.",
+  "presentation.committeeDesc": "31 main slides and 10 backup defense slides, with speaker notes.",
+  "presentation.rehearsalDesc": "41 synchronized slides with speaking script and scientific responses.",
   "presentation.private": "Personal speaking script — not for the committee screen",
   "presentation.slide": "Slide {number}",
   "presentation.notes": "Speaking script",
@@ -115,9 +115,9 @@
   "files.pdf": "Print guide / save PDF",
   "files.committee": "Download committee PowerPoint",
   "files.rehearsal": "Download speaking-script PowerPoint",
-  "files.description": "Presentation files are generated locally in PowerPoint and PDF formats. Save the study guide as PDF from the print dialog.",
-  "files.generating": "Generating file…",
-  "files.failed": "The file could not be generated.",
+  "files.description": "Download the original designed PowerPoint and PDF files, available offline after caching completes. The Word study guide is generated from the current content.",
+  "files.generating": "Preparing file…",
+  "files.failed": "Unable to prepare the file. Check offline storage.",
   "export.guideTitle": "Master’s defense study guide",
   "export.questions": "Questions and answers",
   "export.answer": "Answer",
@@ -138,5 +138,7 @@
   "presentation.pdf": "PDF (.pdf)",
   "presentation.preview": "Preview",
   "presentation.reading": "Reading mode",
-  "presentation.slideView": "Slide preview"
+  "presentation.slideView": "Slide preview",
+  "presentation.appendix": "Defense appendix",
+  "presentation.main": "Main presentation"
 }

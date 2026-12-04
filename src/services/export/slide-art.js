@@ -1,3 +1,4 @@
+import { drawSlideArtwork } from './slide-assets.js';
 import { SLIDE_THEME as C } from '../../config/slides.js';
 
 const glyphs={
@@ -28,6 +29,7 @@ function rounded(ctx,x,y,w,h,r){
   ctx.beginPath();ctx.roundRect(x,y,w,h,Math.min(r,w/2,h/2));
 }
 export function drawArtwork(ctx,node){
+  if(drawSlideArtwork(ctx,node))return;
   const {x,y,w,h,color,panel,name}=node;
   ctx.save();ctx.translate(x,y);ctx.scale(w/100,h/100);
   if(node.kind==='art'){

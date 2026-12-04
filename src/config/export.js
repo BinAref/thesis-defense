@@ -20,3 +20,8 @@ export const DECK = {
   committee: { background:S.paper, ink:S.ink, accent:S.teal, muted:S.muted, card:S.card, onAccent:S.onDark },
   rehearsal: { background:S.deep, ink:S.onDark, accent:S.aqua, muted:S.lightMuted, card:S.navy, onAccent:S.deep }
 };
+
+export const STATIC_PRESENTATIONS = {
+  committee: {pptx:'documents/presentations/committee.pptx',pdf:'documents/presentations/committee.pdf'},
+  rehearsal: {pptx:'documents/presentations/rehearsal.pptx',pdf:'documents/presentations/rehearsal.pdf'}
+};

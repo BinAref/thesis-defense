@@ -7,7 +7,7 @@ export function slideModel(slide,index,total,mode,labels){
   const rect=(x,y,w,h,fill,r=0)=>nodes.push({kind:'rect',x,y,w,h,fill,r});
   const line=(x,y,w,h,fill)=>rect(x,y,w,h,fill);
   const text=(value,x,y,w,h,size,color,opts={})=>nodes.push({kind:'text',value:String(value||''),x,y,w,h,size,color,bold:!!opts.bold,align:opts.align||'right',direction:opts.direction||'rtl',highlight:!!opts.highlight,animate:!!opts.animate});
-  const art=(name,x,y,w,h,color=accent,panel=tint)=>nodes.push({kind:'art',name,x,y,w,h,color,panel});
+  const art=(name,x,y,w,h,color=accent,panel=tint)=>nodes.push({kind:'art',name,x,y,w,h,color,panel,imageIndex:name===d.art?d.imageIndex:undefined});
   const mark=(name,x,y,size=52,color=accent)=>nodes.push({kind:'icon',name,x,y,w:size,h:size,color,panel:tint});
   const footer=(dark=false)=>{
     line(64,837,1472,2,dark?C.muted:C.line);
@@ -57,9 +57,9 @@ export function slideModel(slide,index,total,mode,labels){
       const x=1536-(i+1)*w-i*gap;
       rect(x,294,w,350,C.card,24);rect(x,294,w,12,accent,0);
       mark(d.icons?.[i]||'chart',x+w/2-42,332,84);
-      text(metric.value,x+20,435,w-40,104,metrics.length===3?64:76,accent,{bold:true,align:'center',animate:false});
+      text(metric.value,x+20,435,w-40,104,metrics.length>=4?49:metrics.length===3?60:68,accent,{bold:true,align:'center',animate:false});
       text(metric.label,x+20,550,w-40,65,30,C.ink,{bold:true,align:'center'});
-      if(d.metrics.length===3&&slide.id==='slide-12'){
+      if(d.metrics.length===3&&slide.id==='slide-22'){
         const fractions=[153/287,191/287,1],track=w-60;
         rect(x+30,625,track,7,C.line,3);rect(x+30,625,track*fractions[i],7,accent,3);
       }
