@@ -165,5 +165,6 @@
   "practice.pool": "{count} questions",
   "practice.reviewed": "Reviewed {done} of {total} answers this session",
   "practice.finish": "Finish and choose another examiner",
-  "presentation.structure": "New committee presentation: {main} slides. Previous study deck: {appendix} slides."
+  "presentation.structure": "New committee presentation: {main} slides. Previous study deck: {appendix} slides.",
+  "files.components": "Editable design component library (ZIP)"
 }

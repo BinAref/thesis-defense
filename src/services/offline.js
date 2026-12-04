@@ -18,14 +18,21 @@ export function createOfflineManager(onErase){
     navigator.serviceWorker.register(new URL('sw.js',root),{updateViaCache:'none'}).then(async r=>{registration=r;await checkReady();r.addEventListener('updatefound',()=>{const w=r.installing;w?.addEventListener('statechange',()=>{if(w.state==='activated')checkReady().catch(()=>{});});});await navigator.serviceWorker.ready;await checkReady();r.update().catch(()=>{});}).catch(()=>{status.textContent=t('offline.failed');});
   }else status.textContent=t('offline.unsupported');
   async function update(){
-    if(updating)return;dialog.showModal();updating=true;status.textContent=t('offline.checking');
+    if(updating)return;if(!dialog.open)dialog.showModal();updating=true;status.textContent=t('offline.checking');
     try{
       if(!registration)registration=await navigator.serviceWorker.getRegistration(root.href);
       if(!registration)throw Error('No worker');
+      const remote=await fetch(new URL('src/config/precache.js?refresh='+Date.now(),root),{cache:'no-store'});
+      if(!remote.ok)throw Error('Unable to check deployed version');
+      const remoteText=await remote.text();
+      const remoteRelease=JSON.parse(remoteText.slice(remoteText.indexOf('{'),remoteText.lastIndexOf('}')+1));
+      if(!remoteRelease.cacheName?.startsWith('thesis-defense-v'))throw Error('Invalid deployed manifest');
       await registration.update();
       const pending=registration.installing||registration.waiting;
       if(pending){status.textContent=t('offline.updating');await new Promise((resolve,reject)=>{const check=()=>{if(pending.state==='activated')resolve();else if(pending.state==='redundant')reject(Error('Update failed'));};pending.addEventListener('statechange',check);check();});if(!reloading){reloading=true;location.reload();}}
-      else {status.textContent=t('offline.current');await checkReady();}
+      else if(remoteRelease.cacheName!==CACHE_NAME){
+        if(await caches.has(remoteRelease.cacheName)){location.reload();}else throw Error('New release not installed');
+      }else {status.textContent=t('offline.current');}
     }catch(error){console.error(error);status.textContent=t('offline.updateError');}finally{updating=false;}
   }
   return {open:()=>dialog.showModal(),update};

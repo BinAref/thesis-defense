@@ -165,5 +165,6 @@
   "practice.pool": "{count} سؤالا",
   "practice.reviewed": "راجعت {done} من {total} إجابة في هذه الجلسة",
   "practice.finish": "إنهاء الجلسة واختيار مناقش آخر",
-  "presentation.structure": "عرض اللجنة الجديد: {main} شريحة. نسخة المذاكرة السابقة: {appendix} شريحة."
+  "presentation.structure": "عرض اللجنة الجديد: {main} شريحة. نسخة المذاكرة السابقة: {appendix} شريحة.",
+  "files.components": "مكتبة مكونات التصميم (ZIP)"
 }

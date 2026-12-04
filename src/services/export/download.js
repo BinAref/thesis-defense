@@ -1,4 +1,4 @@
-import { EXPORT_FILES,MIME,STATIC_PRESENTATIONS } from '../../config/export.js';
+import { EXPORT_FILES,MIME,STATIC_PRESENTATIONS,COMPONENT_LIBRARY } from '../../config/export.js';
 import { makeDocx } from './docx.js';
 import { guideRecords } from './guide.js';
 import { el } from '../../core/dom.js';
@@ -25,4 +25,10 @@ export function printGuide(data,translate){
   const doc=el('article',{className:'print-document',attrs:{dir:data.direction,lang:data.locale}},guideRecords(data,translate).map(record=>el(tag[record.kind]||'p',{text:record.text})));
   document.body.append(doc);document.body.classList.add('printing-guide');
   window.addEventListener('afterprint',()=>{doc.remove();document.body.classList.remove('printing-guide');},{once:true});window.print();
+}
+
+export async function downloadComponentLibrary(){
+  const response=await fetch(new URL('../../../'+COMPONENT_LIBRARY,import.meta.url));if(!response.ok)throw Error('Component library unavailable');
+  const bytes=new Uint8Array(await response.arrayBuffer());if(bytes[0]!==80||bytes[1]!==75)throw Error('Invalid archive');
+  download(bytes,'application/zip','thesis-defense-components.zip');
 }

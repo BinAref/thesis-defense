@@ -18,7 +18,8 @@ export function buildHeader(ctx){
     menuAction('home','settings.home',()=>ctx.navigate('home')),
     menuAction('print','common.print',()=>window.print())
   );
-  const header=el('header',{className:'app-header'},[brand,toggle,menu]);
+  const refresh=iconButton('refresh',t('settings.update'),()=>{close();ctx.offline.update();});
+  const header=el('header',{className:'app-header'},[brand,el('div',{className:'header-actions'},[refresh,toggle]),menu]);
   document.addEventListener('click',e=>{if(!header.contains(e.target))close();});document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});return header;
 }
 export function bottomNavigation(ctx,route){

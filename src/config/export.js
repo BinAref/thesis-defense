@@ -27,3 +27,5 @@ export const STATIC_PRESENTATIONS = {
 };
 
 export const COMMITTEE_PREVIEW = { path:'assets/images/committee-preview-v14.jpg', width:800,height:450,columns:4,rows:9 };
+
+export const COMPONENT_LIBRARY = 'documents/presentations/component-library-v14.zip';

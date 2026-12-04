@@ -1,4 +1,4 @@
-// Release v14 — cache every resource before activating the new release.
+// Release v15 — cache every resource before activating the new release.
 importScripts('src/config/precache.js');
 const CACHE=self.TD_RELEASE.cacheName;
 const ROOT=new URL('./',self.location.href);
