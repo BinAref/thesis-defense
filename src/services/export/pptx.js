@@ -28,6 +28,7 @@ function richRuns(node,lexicon){
   }).join('');
 }
 function textShape(id,node,rtl,lexicon){
+  rtl=node.direction==='ltr'?false:rtl;
   const align={right:'r',left:'l',center:'ctr'}[node.align]||'r';
   const para='<a:p><a:pPr algn="'+align+'" rtl="'+(rtl?'1':'0')+'"><a:lnSpc><a:spcPct val="112000"/></a:lnSpc></a:pPr>'+richRuns(node,lexicon)+'<a:endParaRPr/></a:p>';
   return '<p:sp><p:nvSpPr><p:cNvPr id="'+id+'" name="Text '+id+'"/><p:cNvSpPr txBox="1"/><p:nvPr/></p:nvSpPr><p:spPr>'+pos(node)+geom(false)+'<a:noFill/><a:ln><a:noFill/></a:ln></p:spPr><p:txBody><a:bodyPr wrap="square" rtlCol="'+(rtl?'1':'0')+'" anchor="ctr" lIns="0" rIns="0" tIns="0" bIns="0"><a:normAutofit/></a:bodyPr><a:lstStyle/>'+para+'</p:txBody></p:sp>';

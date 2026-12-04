@@ -136,5 +136,7 @@
   "presentation.download": "تنزيل العرض",
   "presentation.pptx": "PowerPoint (.pptx)",
   "presentation.pdf": "PDF (.pdf)",
-  "presentation.preview": "معاينة"
+  "presentation.preview": "معاينة",
+  "presentation.reading": "وضع القراءة",
+  "presentation.slideView": "معاينة الشريحة"
 }

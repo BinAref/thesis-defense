@@ -1,4 +1,4 @@
-export const VERSION = '9';
+export const VERSION = '10';
 export const DEFAULT_LOCALE = 'ar';
 export const DEFAULT_THEME = 'system';
 export const LOCALES = {

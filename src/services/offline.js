@@ -13,7 +13,7 @@ export function createOfflineManager(onErase){
   async function checkReady(){if(erased||!('caches'in globalThis))return;const key=new URL('__offline_ready__',root).href;if(await caches.has(CACHE_NAME)){const c=await caches.open(CACHE_NAME);if(await c.match(key))status.textContent=t('offline.ready');}}
   if('serviceWorker'in navigator){
     navigator.serviceWorker.addEventListener('message',e=>{if(e.data?.type==='offline-ready')checkReady().catch(()=>{});});
-    navigator.serviceWorker.register(new URL('sw.js',root)).then(async r=>{await checkReady();r.addEventListener('updatefound',()=>{const w=r.installing;w?.addEventListener('statechange',()=>{if(w.state==='activated')checkReady().catch(()=>{});});});await navigator.serviceWorker.ready;await checkReady();r.update().catch(()=>{});}).catch(()=>{status.textContent=t('offline.failed');});
+    navigator.serviceWorker.register(new URL('sw.js',root),{updateViaCache:'none'}).then(async r=>{await checkReady();r.addEventListener('updatefound',()=>{const w=r.installing;w?.addEventListener('statechange',()=>{if(w.state==='activated')checkReady().catch(()=>{});});});await navigator.serviceWorker.ready;await checkReady();r.update().catch(()=>{});}).catch(()=>{status.textContent=t('offline.failed');});
   }else status.textContent=t('offline.unsupported');
   return {open:()=>dialog.showModal()};
 }

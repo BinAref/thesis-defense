@@ -1,4 +1,4 @@
-# Thesis Defense — architecture v9
+# Thesis Defense — architecture v10
 
 A dependency-free, mobile-first static PWA. No build step or backend is required for GitHub Pages.
 
@@ -38,6 +38,6 @@ Run `npm test`, then `npm run precache`. Increment VERSION in `src/config/app.js
 
 The original pre-refactor code is available in Git history. The active project uses stable route IDs rather than translated labels.
 
-## Presentation pipeline (v9)
+## Presentation pipeline (v10)
 
 `content/ar/presentations.json` -> `slide-layout.js` -> shared positioned model -> `slide-canvas.js` (web preview and PDF JPEG pages) or `pptx.js` (editable PowerPoint shapes and text runs, embedded original PNG art, native transitions and title entrance). `pdf.js` writes PDF objects and cross-reference offsets. `src/config/slides.js` owns the presentation palette and motion settings. The visual-map component consumes structured map metadata from maps.json, not embedded Arabic text.

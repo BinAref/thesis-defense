@@ -27,7 +27,7 @@ function fit(ctx,node){
 }
 function drawText(ctx,node,lexicon){
   const {size,lines}=fit(ctx,node);
-  ctx.save();ctx.direction='rtl';ctx.textBaseline='middle';ctx.textAlign=node.align||'right';
+  ctx.save();ctx.direction=node.direction||'rtl';ctx.textBaseline='middle';ctx.textAlign=node.align||'right';
   const x=node.align==='center'?node.x+node.w/2:node.align==='left'?node.x:node.x+node.w;
   const step=size*1.22,top=node.y+(node.h-lines.length*step)/2+step/2;
   ctx.fillStyle=hex(node.color);

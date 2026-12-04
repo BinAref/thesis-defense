@@ -2,6 +2,7 @@ import { t,contentTranslate } from '../core/i18n.js';
 import { el,action } from '../core/dom.js';
 import { icon } from '../components/icons.js';
 import { pager } from '../components/pager.js';
+import { highlight } from '../utils/highlight.js';
 import { clampIndex } from '../utils/text.js';
 import { slideModel } from '../services/export/slide-layout.js';
 import { renderSlideCanvas } from '../services/export/slide-canvas.js';
@@ -37,10 +38,17 @@ export function presentationPage(ctx,route){
   const canvas=renderSlideCanvas(model,data.highlights);
   canvas.className='deck-canvas';canvas.setAttribute('role','img');
   canvas.setAttribute('aria-label',[slide.title,route==='rehearsal'?slide.script:slide.subtitle+' '+slide.points.join('؛ ')].join(' — '));
-  const body=el('article',{className:'deck-preview'},[canvas]);
+  const personal=route==='rehearsal';
+  const reading=personal&&(ctx.state.presentationReading??window.matchMedia('(max-width:650px) and (orientation:portrait)').matches);
+  const body=reading?el('article',{className:'reading-slide',attrs:{dir:data.direction,lang:data.locale}},[
+    el('small',{className:'reading-label',text:t('presentation.private')}),
+    el('h3',{className:'reading-title'},[highlight(slide.title,data.highlights)]),
+    el('p',{className:'reading-script'},[highlight(slide.script,data.highlights)])
+  ]):el('article',{className:'deck-preview'},[canvas]);
   const status=el('p',{className:'notice',attrs:{role:'status'}});
   return pager({title:t('route.'+route),items,index,onBack:()=>ctx.navigate('presentation'),body,
     controls:[
+      ...(personal?[{key:'reading',symbol:'book',label:t(reading?'presentation.slideView':'presentation.reading'),build:()=>action(t(reading?'presentation.slideView':'presentation.reading'),()=>{ctx.state.presentationReading=!reading;ctx.render();})}]:[]),
       {key:'download',symbol:'download',label:t('presentation.download'),build:()=>el('div',{className:'deck-download-panel'},[downloadActions(data,route,status),status])},
       {key:'fullscreen',symbol:'fullscreen',label:t('common.fullscreen'),build:()=>action(t('common.fullscreen'),()=>{const target=document.getElementById('content');if(document.fullscreenElement)document.exitFullscreen?.();else target.requestFullscreen?.().catch(()=>{});})}
     ],

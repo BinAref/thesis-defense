@@ -8,3 +8,8 @@
 #content:fullscreen .deck-canvas { border-radius:0; }
 @keyframes deck-fade { from { opacity:.35; transform:translateY(3px); } to { opacity:1; transform:translateY(0); } }
 @media(prefers-reduced-motion:reduce) { .deck-canvas { animation:none; } }
+
+.reading-slide { background:var(--surface-card); border:var(--border-width) solid var(--border); border-inline-start:var(--accent-width) solid var(--rule); border-radius:var(--radius-lg); padding:var(--space-4); display:grid; gap:var(--space-3); max-width:var(--reading-width); margin-inline:auto; }
+.reading-label { font-size:var(--text-xs); color:var(--rule); font-weight:700; }
+.reading-title { color:var(--primary); font-size:var(--text-xl); line-height:var(--line-reading); }
+.reading-script { font-family:var(--font-content); font-size:clamp(var(--text-lg),4.7vw,1.6rem); line-height:var(--line-reading); }

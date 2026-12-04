@@ -136,5 +136,7 @@
   "presentation.download": "Download presentation",
   "presentation.pptx": "PowerPoint (.pptx)",
   "presentation.pdf": "PDF (.pdf)",
-  "presentation.preview": "Preview"
+  "presentation.preview": "Preview",
+  "presentation.reading": "Reading mode",
+  "presentation.slideView": "Slide preview"
 }

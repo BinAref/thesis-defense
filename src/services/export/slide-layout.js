@@ -6,13 +6,13 @@ export function slideModel(slide,index,total,mode,labels){
   const nodes=[];
   const rect=(x,y,w,h,fill,r=0)=>nodes.push({kind:'rect',x,y,w,h,fill,r});
   const line=(x,y,w,h,fill)=>rect(x,y,w,h,fill);
-  const text=(value,x,y,w,h,size,color,opts={})=>nodes.push({kind:'text',value:String(value||''),x,y,w,h,size,color,bold:!!opts.bold,align:opts.align||'right',highlight:!!opts.highlight,animate:!!opts.animate});
+  const text=(value,x,y,w,h,size,color,opts={})=>nodes.push({kind:'text',value:String(value||''),x,y,w,h,size,color,bold:!!opts.bold,align:opts.align||'right',direction:opts.direction||'rtl',highlight:!!opts.highlight,animate:!!opts.animate});
   const art=(name,x,y,w,h,color=accent,panel=tint)=>nodes.push({kind:'art',name,x,y,w,h,color,panel});
   const mark=(name,x,y,size=52,color=accent)=>nodes.push({kind:'icon',name,x,y,w:size,h:size,color,panel:tint});
   const footer=(dark=false)=>{
     line(64,837,1472,2,dark?C.muted:C.line);
     text(slide.source?labels.source+': '+slide.source:'',64,849,1325,32,22,dark?C.lightMuted:C.muted);
-    text(String(index+1).padStart(2,'0')+' / '+total,1390,849,146,32,22,dark?C.lightMuted:C.muted,{align:'center'});
+    text(String(index+1).padStart(2,'0')+' / '+total,1390,849,146,32,22,dark?C.lightMuted:C.muted,{align:'center',direction:'ltr'});
   };
   if(mode==='rehearsal'){
     rect(0,0,S.width,S.height,C.deep);
@@ -29,7 +29,7 @@ export function slideModel(slide,index,total,mode,labels){
     rect(0,0,570,S.height,C.deep);
     line(570,0,10,S.height,C.gold);
     art(d.art||'shield',45,125,480,600,C.aqua,C.navy);
-    text(String(index+1).padStart(2,'0')+' / '+total,70,65,430,45,26,C.lightMuted,{align:'left'});
+    text(String(index+1).padStart(2,'0')+' / '+total,70,65,430,45,26,C.lightMuted,{align:'left',direction:'ltr'});
     text(slide.title,635,type==='cover'?140:238,900,type==='cover'?210:170,68,C.onDark,{bold:true,animate:true});
     text(slide.subtitle,635,type==='cover'?367:420,900,140,42,C.aqua,{bold:true});
     slide.points.forEach((point,i)=>{

@@ -9,7 +9,7 @@ export function studyPage(ctx,route){
   const data=ctx.data;
   const query=ctx.state.searches[route]||'';
   const items=data.sections[route].flatMap((lesson,i)=>{
-    if(route==='maps')return [{id:lesson.id,title:lesson.title,map:lesson.map,steps:lesson.paragraphs,meta:t('study.map',{number:i+1})}];
+    if(route==='maps')return [{id:lesson.id,title:lesson.title,map:lesson.map,steps:[...lesson.paragraphs,...(lesson.map?.nodes||[]).map(n=>n.label+' '+n.detail),lesson.map?.takeaway||''],meta:t('study.map',{number:i+1})}];
     const parts=lesson.paragraphs.flatMap(p=>splitText(p));
     return parts.map((text,j)=>({id:lesson.id+'-'+(j+1),title:lesson.title,text,meta:t('study.lesson',{lesson:i+1,part:j+1,total:parts.length})}));
   }).filter(item=>containsSearch(item.title+' '+(item.text||item.steps?.join(' ')||''),query));
